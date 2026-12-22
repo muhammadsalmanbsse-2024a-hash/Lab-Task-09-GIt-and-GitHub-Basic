@@ -1,26 +1,30 @@
 # Student: Muhammad Salman
 # Student ID: CU-5267-2024
 # Lab Task 08 - Task 3: Shipping Cost
-# Legacy Code
+# Refactored Code
+# Refactoring: Replace Conditional with a Lookup Table.
+
+# Store city rates as data instead of using a long if/elif chain.
+DEFAULT_RATE = 400
+SHIPPING_RATES = {
+    "Peshawar": 100,
+    "Lahore": 250,
+    "Karachi": 300
+}
+
 
 def shipping_cost(city):
-    if city == "Peshawar":
-        return 100
-    elif city == "Lahore":
-        return 250
-    elif city == "Karachi":
-        return 300
-    else:
-        return 400
+    """Return the shipping cost for a city."""
+    return SHIPPING_RATES.get(city, DEFAULT_RATE)
 
 
-# Basic checks for the original implementation.
+# Run the same tests used for the legacy implementation.
 assert shipping_cost("Peshawar") == 100
 assert shipping_cost("Lahore") == 250
 assert shipping_cost("Karachi") == 300
 assert shipping_cost("Quetta") == 400
 
-print("Legacy code tests passed")
+print("Refactored code tests passed")
 print(
     "Example rates:",
     shipping_cost("Peshawar"),
